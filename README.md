@@ -1,12 +1,14 @@
 # Phone Recoil Simulator · 手机后坐力模拟器（磁吸触觉背板）
 
-> **English Summary:** An open-source detachable magnetic haptic recoil simulator prototype (hardware V40, companion Android app V0.7) built around an 0420 micro solenoid and 3D-printed reciprocating slide, prototyped on the OnePlus Turbo 7 Pro (`PYP110`). **Non-firing haptic accessory only.** Currently recommended for unpowered mechanical fit-checks and offline software testing only — see [known issues](docs/CONTROL.md#松手后反复吸放) and the disclaimer below.
+> **English Summary:** An open-source detachable magnetic slide-recoil simulator prototype (hardware V40, companion Android app V0.7) built around an 0420 micro solenoid and 3D-printed reciprocating slide, prototyped on the OnePlus Turbo 7 Pro (`PYP110`). **Non-firing accessory only.** Due to the low current limit of the OEM back-cover pins, the 0420 solenoid produces very weak force—it mainly simulates the visual reciprocating motion of a slide rather than delivering noticeable physical recoil. Currently recommended for unpowered mechanical fit-checks and offline software testing only — see [known issues](docs/CONTROL.md#松手后反复吸放) and the disclaimer below.
 
 **硬件 V40 · 触觉助手 V0.7 · 断电试装版**　[MIT License](LICENSE)
 
 [装配手册](docs/ASSEMBLY.md) · [材料清单](docs/BOM.csv) · [打印文件](models/) · [Android 源码](app/) · [工作原理与已知问题](docs/CONTROL.md)
 
-可拆卸的手机后坐力模拟触觉配件（当前原型适配一加 Turbo 7 Pro）。磁吸底座固定在成品壳背面，0420 电磁铁带动橙色滑套短距离往复，提供后坐力触觉反馈。项目没有发射功能。
+可拆卸的手机模拟套筒后座配件（当前原型适配一加 Turbo 7 Pro）。磁吸底座固定在成品壳背面，由 0420 微型电磁铁带动橙色滑套短距离往复，模拟套筒后座动作。项目没有发射功能。
+
+> **手感说明**　受限于一加原厂背壳触点的输出电流较小，推不动大功率电磁铁，本方案选用的 0420 微型电磁铁推力很弱。它主要实现滑套往复的视觉模拟，**几乎无法提供明显的物理后坐力触觉**。
 
 ![V40 装配示意](docs/img/hero.png)
 
