@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.t7.pulse">
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+ <queries><package android:name="moe.shizuku.privileged.api"/><package android:name="com.tencent.tmgp.pubgmhd"/></queries>
+ <application android:label="触觉助手" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+  <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="cn.t7.pulse.shizuku" android:multiprocess="false" android:enabled="true" android:exported="true" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+  <activity android:launchMode="singleTask" android:name=".Main" android:screenOrientation="sensorLandscape" android:exported="true">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>
