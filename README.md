@@ -1,16 +1,26 @@
 # Phone Recoil Simulator · 手机后坐力模拟器（磁吸触觉背板）
 
-> **English Summary:** An open-source detachable magnetic slide-recoil simulator prototype (hardware V40, companion Android app V0.7) built around an 0420 micro solenoid and 3D-printed reciprocating slide, prototyped on the OnePlus Turbo 7 Pro (`PYP110`). **Non-firing accessory only.** Due to the low current limit of the OEM back-cover pins, the 0420 solenoid produces very weak force—it mainly simulates the visual reciprocating motion of a slide rather than delivering noticeable physical recoil. Currently recommended for unpowered mechanical fit-checks and offline software testing only — see [known issues](docs/CONTROL.md#松手后反复吸放) and the disclaimer below.
+[![CI](https://github.com/moubit/phone-recoil-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/moubit/phone-recoil-simulator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**硬件 V40 · 触觉助手 V0.7 · 断电试装版**　[MIT License](LICENSE)
+**硬件 V40 · 触觉助手 V0.7 · 断电试装版**
 
-[装配手册](docs/ASSEMBLY.md) · [材料清单](docs/BOM.csv) · [打印文件](models/) · [Android 源码](app/) · [工作原理与已知问题](docs/CONTROL.md)
+[演示视频 (Bilibili)](https://www.bilibili.com/video/BV16v2Dz5EHY) · [装配手册](docs/ASSEMBLY.md) · [材料清单](docs/BOM.csv) · [打印文件](models/) · [Android 源码](app/) · [工作原理与已知问题](docs/CONTROL.md)
 
 可拆卸的手机模拟套筒后座配件（当前原型适配一加 Turbo 7 Pro）。磁吸底座固定在成品壳背面，由 0420 微型电磁铁带动橙色滑套短距离往复，模拟套筒后座动作。项目没有发射功能。
 
+[![V40 装配示意（点击观看 B 站演示视频）](docs/img/hero.png)](https://www.bilibili.com/video/BV16v2Dz5EHY)
+
+> 🎬 **原视频演示**：[点击观看 Bilibili 实拍演示（BV16v2Dz5EHY）](https://www.bilibili.com/video/BV16v2Dz5EHY)
+
 > **手感说明**　受限于一加原厂背壳触点的输出电流较小，推不动大功率电磁铁，所以本方案选用的 0420 微型电磁铁推力比较弱，不过还是能实现套筒往复运动的效果。
 
-![V40 装配示意](docs/img/hero.png)
+<details>
+<summary>English Summary</summary>
+
+An open-source detachable magnetic slide-recoil simulator prototype (hardware V40, companion Android app V0.7) built around an 0420 micro solenoid and 3D-printed reciprocating slide, prototyped on the OnePlus Turbo 7 Pro (`PYP110`). **Non-firing accessory only.** Due to the low current limit of the OEM back-cover pins, the 0420 solenoid produces weak force, though it still achieves the reciprocating slide motion effect. Currently recommended for unpowered mechanical fit-checks and offline software testing only — see [known issues](docs/CONTROL.md#松手后反复吸放) and the disclaimer below. Demo video: [Bilibili BV16v2Dz5EHY](https://www.bilibili.com/video/BV16v2Dz5EHY).
+
+</details>
 
 > [!WARNING]
 > 旧样件曾在松手后无人触屏时反复吸放，原因仍在排查。软件显示关闭不能保证触点断电。当前建议只做断电试装、空载软件验证和离线测试。详见[故障记录](docs/CONTROL.md#松手后反复吸放)。
@@ -50,6 +60,15 @@ python cad/model.py
 ```
 
 [参数源文件](cad/model.py) 中的 plate、frame、lid、slide 分别生成握把、底座、盖板和滑套。travel 保留旧长孔的设计参数 5，V40 预压后的理论行程约为 2。调整盲孔时同时复核动杆、弹簧、排气孔、装配原点及支撑屏蔽位置。3MF 是本版快照，脚本不会同步更新。
+
+## 后续方向 / Roadmap
+
+欢迎通过 Issue 或 PR 一起推进以下方向：
+
+- [ ] **定位“松手后反复吸放”根因**：同步抓取触摸事件、软件开关、系统 409 节点与触点波形（见 [CONTROL.md](docs/CONTROL.md)）。
+- [ ] **补齐硬件实测边界**：完成 V40 行程、温升、循环寿命与硬件级断电保护验证。
+- [ ] **探索更强推力方案**：例如仅用手机触点（或蓝牙/音频/按键）作触发信号，搭配独立外置小电池 + MOS 驱动大推力电磁铁，实现更真实的后坐力手感。
+- [ ] **更多机型适配**：整理通用底座接口，方便社区贡献其他机型的保护壳尺寸参数。
 
 ## 项目状态
 
